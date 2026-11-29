@@ -83,7 +83,7 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background">
-      <section className="bg-hero px-4 pt-10 pb-20 text-primary-foreground sm:pt-14 sm:pb-24">
+      <section className="bg-hero px-4 pt-5 pb-16 text-primary-foreground sm:pt-8 sm:pb-20">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center rounded-full border border-primary-foreground/15 bg-primary-foreground/10 px-3.5 py-1 text-xs font-bold tracking-wide text-primary-foreground/90">
             Сервис комфорта при задержке рейса
@@ -96,7 +96,7 @@ function Index() {
             непогоды до закрытия аэропорта — автоматически начислим ваучер на еду или проход в
             бизнес-зал. Без сбора справок у авиакомпании.
           </p>
-          <div className="mt-7">
+          <div className="mt-6">
             <Button
               size="lg"
               onClick={() => handleConnectClick("hero")}
