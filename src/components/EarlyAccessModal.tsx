@@ -32,7 +32,7 @@ function parseContact(raw: string): { kind: "email" | "phone"; value: string } |
 
 /**
  * Окно раннего доступа (Fake Door): собирает телефон или email с закреплением
- * скидки 50% (350 ₽ вместо 700 ₽) и отправляет лид в Яндекс.Метрику и VK Пиксель.
+ * скидки 30% (490 ₽ вместо 700 ₽) и отправляет лид в Яндекс.Метрику и VK Пиксель.
  */
 export function EarlyAccessModal({ open, onOpenChange }: Props) {
   const [contact, setContact] = useState("");
@@ -81,7 +81,7 @@ export function EarlyAccessModal({ open, onOpenChange }: Props) {
               <DialogDescription className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Прямо сейчас мы завершаем настройку подключения и открываем доступ первым
                 пользователям. Оставьте телефон или почту — мы напишем, как только запуск состоится,
-                и закрепим за вами скидку 50% (350&nbsp;₽ вместо 700&nbsp;₽) на защиту первого
+                и закрепим за вами скидку 30% (490&nbsp;₽ вместо 700&nbsp;₽) на защиту первого
                 перелёта.
               </DialogDescription>
             </DialogHeader>
@@ -106,7 +106,7 @@ export function EarlyAccessModal({ open, onOpenChange }: Props) {
               </div>
 
               <Button type="submit" className="h-12 w-full rounded-2xl text-base font-bold">
-                Получить доступ и скидку 50%
+                Получить доступ и скидку 30%
               </Button>
             </form>
           </div>
@@ -115,9 +115,9 @@ export function EarlyAccessModal({ open, onOpenChange }: Props) {
             <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-success-soft text-success">
               <Check className="h-7 w-7" />
             </span>
-            <h3 className="mt-4 text-xl font-black">Скидка 50% закреплена!</h3>
+            <h3 className="mt-4 text-xl font-black">Скидка 30% закреплена!</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Готово! Мы записали ваш контакт и закрепили за вами скидку 50%. Сообщим на почту или
+              Готово! Мы записали ваш контакт и закрепили за вами скидку 30%. Сообщим на почту или
               по телефону, как только откроется подключение.
             </p>
             <Button
