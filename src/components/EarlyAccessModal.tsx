@@ -48,7 +48,7 @@ export function EarlyAccessModal({ open, onOpenChange }: Props) {
       setError(
         looksLikeEmail
           ? "Проверьте email — например, name@example.com"
-          : "Введите телефон (от 10 цифр, например +7 999 123-45-67) или email",
+          : "Введите телефон (например, +79991234567) или email",
       );
       return;
     }
@@ -103,7 +103,7 @@ export function EarlyAccessModal({ open, onOpenChange }: Props) {
                   type="text"
                   inputMode="email"
                   autoComplete="email tel"
-                  placeholder="+7 999 123-45-67 или name@example.com"
+                  placeholder="Телефон или email"
                   aria-label="Телефон или email"
                   aria-describedby="contact-format-hint"
                   autoFocus
@@ -115,7 +115,7 @@ export function EarlyAccessModal({ open, onOpenChange }: Props) {
                   </p>
                 ) : (
                   <p id="contact-format-hint" className="mt-1.5 text-xs text-muted-foreground">
-                    Например: +7 999 123-45-67, 89991234567 или name@example.com
+                    Например, +79991234567 или name@example.com
                   </p>
                 )}
               </div>
