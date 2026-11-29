@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Coffee, Crown, Radar } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -14,18 +14,18 @@ import { reachGoal } from "@/lib/analytics";
 
 const STEPS = [
   {
-    num: "1",
-    title: "Оформите защиту перед вылетом за 700\u00A0₽",
+    icon: Radar,
+    title: "1. Оформите защиту перед вылетом за 700\u00A0₽",
     text: "Сервис автоматически отслеживает ваш рейс по данным онлайн-табло аэропорта.",
   },
   {
-    num: "2",
-    title: "Задержка от 1 часа — ваучер на 500\u00A0₽",
+    icon: Coffee,
+    title: "2. Задержка от 1 часа — ваучер на 500\u00A0₽",
     text: "Кофе и перекус в кафе аэропорта. Действует 12 месяцев — можно использовать сразу или в следующей поездке.",
   },
   {
-    num: "3",
-    title: "Задержка от 3 часов — бизнес-зал или 1\u00A0500\u00A0₽",
+    icon: Crown,
+    title: "3. Задержка от 3 часов — бизнес-зал или 1\u00A0500\u00A0₽",
     text: "На ваш выбор: доступ в бизнес-зал или ваучер на ресторан на 1\u00A0500\u00A0₽ (действуют 12 месяцев) + бесплатная защита следующего перелёта.",
   },
 ];
@@ -109,13 +109,13 @@ function Index() {
             Как это работает
           </h2>
 
-          <ol className="relative mt-5 space-y-5 before:absolute before:top-4 before:bottom-4 before:left-[15px] before:w-px before:bg-border">
-            {STEPS.map(({ num, title, text }) => (
-              <li key={num} className="relative flex items-start gap-4">
-                <span className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-navy text-sm font-extrabold text-primary-foreground">
-                  {num}
+          <ol className="mt-4 divide-y divide-border/70">
+            {STEPS.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="flex items-start gap-3.5 py-4 first:pt-1 last:pb-1">
+                <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-border bg-background text-foreground">
+                  <Icon className="h-4 w-4" strokeWidth={1.6} />
                 </span>
-                <div className="min-w-0 pt-0.5">
+                <div className="min-w-0">
                   <p className="text-base leading-snug font-extrabold">{title}</p>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
                 </div>
