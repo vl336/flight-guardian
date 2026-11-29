@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Coffee, Crown, Plane, Radar } from "lucide-react";
+import { ArrowRight, Coffee, Crown, Radar } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -83,21 +83,7 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b border-border bg-card/90 backdrop-blur">
-        <div className="mx-auto grid max-w-4xl grid-cols-[auto_minmax(0,1fr)] items-center gap-3 px-4 py-3.5">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-navy text-primary-foreground">
-            <Plane className="h-5 w-5" />
-          </span>
-          <div className="min-w-0">
-            <p className="text-lg leading-tight font-extrabold">Airrisk</p>
-            <p className="truncate text-xs text-muted-foreground">
-              Сервис комфорта при задержке рейса
-            </p>
-          </div>
-        </div>
-      </header>
-
-      <section className="bg-hero px-4 pt-8 pb-20 text-primary-foreground sm:pt-12 sm:pb-24">
+      <section className="bg-hero px-4 pt-10 pb-20 text-primary-foreground sm:pt-14 sm:pb-24">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center rounded-full border border-primary-foreground/15 bg-primary-foreground/10 px-3.5 py-1 text-xs font-bold tracking-wide text-primary-foreground/90">
             Сервис комфорта при задержке рейса
