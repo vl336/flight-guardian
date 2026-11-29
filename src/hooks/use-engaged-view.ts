@@ -2,14 +2,14 @@ import { useEffect, type RefObject } from "react";
 import { reachGoal } from "@/lib/analytics";
 
 const ENGAGED_VIEW_KEY = "airrisk:engaged_view";
-const REQUIRED_ACTIVE_MS = 15_000;
+const REQUIRED_ACTIVE_MS = 9_000;
 const TICK_MS = 500;
 
 /**
  * Отслеживает составную цель `engaged_view` 1 раз за сессию:
  * 1) Базовый антибот: отсутствие `navigator.webdriver` и хотя бы одно
  *    доверенное событие взаимодействия (`event.isTrusted === true`).
- * 2) Не менее 15 секунд активного времени на видимой вкладке.
+ * 2) Не менее 9 секунд (диапазон 8–10 сек) активного времени на видимой вкладке.
  * 3) Просмотр блока с условиями тарифов и кнопкой «Подключить защиту за 700 ₽».
  */
 export function useEngagedView(targetRef: RefObject<HTMLElement | null>): void {

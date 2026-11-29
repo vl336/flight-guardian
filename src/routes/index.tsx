@@ -1,6 +1,16 @@
 import { useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Coffee, Crown, Radar } from "lucide-react";
+import {
+  ArrowRight,
+  BellRing,
+  Building2,
+  Coffee,
+  Crown,
+  Lock,
+  QrCode,
+  Radar,
+  ShieldCheck,
+} from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -48,6 +58,24 @@ const FAQ_ITEMS = [
   },
 ];
 
+const TRUST_ITEMS = [
+  {
+    icon: Radar,
+    title: "Источник данных",
+    text: "Автоматическая сверка по официальным онлайн-табло аэропортов РФ и данным Росавиации без ручного подтверждения и сбора справок.",
+  },
+  {
+    icon: Building2,
+    title: "Прозрачность использования",
+    text: "Ваучеры и проходки действуют 12 месяцев в сети партнёрских бизнес-залов и кафе более чем в 30 аэропортах России (Шереметьево, Домодедово, Внуково, Пулково, Кольцово, Сочи и др.).",
+  },
+  {
+    icon: Lock,
+    title: "Безопасность",
+    text: "Оплата и активация происходят только после подтверждения тарифа — никаких скрытых подписок и автосписаний.",
+  },
+];
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -76,8 +104,8 @@ function Index() {
 
   useEngagedView(offerSectionRef);
 
-  const handleConnectClick = (location: "hero" | "steps") => {
-    reachGoal("connect_click", { location });
+  const handleConnectClick = () => {
+    reachGoal("connect_click");
     setModalOpen(true);
   };
 
@@ -96,20 +124,36 @@ function Index() {
             непогоды до закрытия аэропорта — автоматически начислим ваучер на еду или проход в
             бизнес-зал. Без сбора справок у авиакомпании.
           </p>
-          <div className="mt-6">
-            <Button
-              size="lg"
-              onClick={() => handleConnectClick("hero")}
-              className="h-14 w-full rounded-2xl px-8 text-base font-bold shadow-float sm:w-auto"
-            >
-              Подключить защиту за 700&nbsp;₽
-              <ArrowRight className="ml-1.5 h-5 w-5" />
-            </Button>
+
+          <div
+            aria-label="Пример уведомления на экране телефона"
+            className="mx-auto mt-6 max-w-md rounded-3xl border border-primary-foreground/15 bg-navy/65 p-4 text-left shadow-float backdrop-blur"
+          >
+            <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-primary-foreground/60">
+              <span className="inline-flex items-center gap-1.5">
+                <BellRing className="h-3.5 w-3.5 text-sky" />
+                Уведомление Airrisk
+              </span>
+              <span>сейчас</span>
+            </div>
+            <div className="mt-2.5 flex items-center gap-3.5">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-primary-foreground/10 text-sky ring-1 ring-primary-foreground/15">
+                <QrCode className="h-6 w-6" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm leading-snug font-bold text-primary-foreground">
+                  Рейс SU 1124 задержан на 1&nbsp;ч 15&nbsp;мин
+                </p>
+                <p className="mt-0.5 text-xs leading-snug text-primary-foreground/75">
+                  Автоматически начислен ваучер на 500&nbsp;₽ (QR-код для кафе в терминале)
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <main className="mx-auto -mt-12 max-w-3xl space-y-6 px-4 pb-14">
+      <main className="mx-auto -mt-10 max-w-3xl space-y-6 px-4 pb-12">
         <section
           ref={offerSectionRef}
           aria-labelledby="how-it-works-title"
@@ -139,7 +183,7 @@ function Index() {
           <div className="mt-5">
             <Button
               size="lg"
-              onClick={() => handleConnectClick("steps")}
+              onClick={handleConnectClick}
               className="h-14 w-full rounded-2xl text-base font-bold"
             >
               Подключить защиту за 700&nbsp;₽
@@ -169,10 +213,52 @@ function Index() {
             ))}
           </Accordion>
         </section>
+
+        <section
+          aria-labelledby="trust-title"
+          className="rounded-3xl border border-border bg-card p-5 shadow-card sm:p-7"
+        >
+          <div className="flex items-center gap-2.5">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky-soft text-accent-foreground">
+              <ShieldCheck className="h-5 w-5" />
+            </span>
+            <h2 id="trust-title" className="text-xl font-black sm:text-2xl">
+              Надёжность и условия
+            </h2>
+          </div>
+
+          <ul className="mt-5 grid gap-4">
+            {TRUST_ITEMS.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="flex items-start gap-3">
+                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                <div className="min-w-0">
+                  <p className="text-sm font-extrabold">{title}</p>
+                  <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
       </main>
 
-      <footer className="border-t border-border px-4 py-6 text-center text-xs text-muted-foreground">
-        Airrisk — сервис комфорта при задержке рейса.
+      <footer className="border-t border-border px-4 py-8 text-center text-xs leading-relaxed text-muted-foreground">
+        <div className="mx-auto max-w-3xl space-y-2">
+          <p>
+            Поддержка:{" "}
+            <a
+              href="mailto:support@airrisk.ru"
+              className="font-semibold text-foreground hover:underline"
+            >
+              support@airrisk.ru
+            </a>
+          </p>
+          <p>
+            Сервис не является страховой компанией; предоставление сервисного пакета и бонусов
+            осуществляется по договору оферты.{" "}
+            <span className="whitespace-nowrap">Пользовательское соглашение</span> |{" "}
+            <span className="whitespace-nowrap">Политика конфиденциальности</span>
+          </p>
+        </div>
       </footer>
 
       <EarlyAccessModal open={modalOpen} onOpenChange={setModalOpen} />
