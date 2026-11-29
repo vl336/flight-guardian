@@ -92,13 +92,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Airrisk" },
+      { title: "Airrisk — Защита перелёта при задержке рейса" },
       {
         name: "description",
-        content: "Аналитика пунктуальности рейсов и прогноз риска задержки.",
+        content:
+          "Защита перелёта за 700 ₽: ваучер на еду от 500 ₽ до 1 500 ₽ или проход в бизнес-зал при задержке рейса от 1 часа или закрытии аэропорта.",
       },
-      { property: "og:title", content: "Airrisk" },
-      { property: "og:description", content: "Индекс риска задержки авиарейсов" },
+      { property: "og:title", content: "Airrisk — Защита перелёта при задержке рейса" },
+      {
+        property: "og:description",
+        content:
+          "Подключите защиту перелёта за 700 ₽: ваучер на питание или доступ в бизнес-зал без сбора справок у авиакомпании.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -128,9 +133,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    // Класс на <html> до гидрации ставит ранний скрипт заставки (StartScreen),
-    // React про него не знает — без подавления ругается на расхождение.
-    <html lang="en" suppressHydrationWarning>
+    <html lang="ru">
       <head>
         <HeadContent />
         {/* Yandex.Metrika counter */}
