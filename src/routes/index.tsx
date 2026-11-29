@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Coffee, Crown, Radar } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -9,22 +9,23 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { EarlyAccessModal } from "@/components/EarlyAccessModal";
+import { StepCafeIcon, StepLoungeIcon, StepTrackIcon } from "@/components/StepIcons";
 import { useEngagedView } from "@/hooks/use-engaged-view";
 import { reachGoal } from "@/lib/analytics";
 
 const STEPS = [
   {
-    icon: Radar,
+    Icon: StepTrackIcon,
     title: "1. Оформите защиту перед вылетом за 700\u00A0₽",
     text: "Сервис автоматически отслеживает ваш рейс по данным онлайн-табло аэропорта.",
   },
   {
-    icon: Coffee,
+    Icon: StepCafeIcon,
     title: "2. Задержка от 1 часа — ваучер на 500\u00A0₽",
     text: "Кофе и перекус в кафе аэропорта. Действует 12 месяцев — можно использовать сразу или в следующей поездке.",
   },
   {
-    icon: Crown,
+    Icon: StepLoungeIcon,
     title: "3. Задержка от 3 часов — бизнес-зал или 1\u00A0500\u00A0₽",
     text: "На ваш выбор: доступ в бизнес-зал или ваучер на ресторан на 1\u00A0500\u00A0₽ (действуют 12 месяцев) + бесплатная защита следующего перелёта.",
   },
@@ -109,16 +110,14 @@ function Index() {
             Как это работает
           </h2>
 
-          <ol className="mt-5 grid gap-4">
-            {STEPS.map(({ icon: Icon, title, text }) => (
+          <ol className="mt-5 grid gap-3.5">
+            {STEPS.map(({ Icon, title, text }) => (
               <li
                 key={title}
-                className="flex items-start gap-3.5 rounded-2xl border border-border/80 bg-secondary/40 p-4"
+                className="flex items-start gap-3.5 rounded-2xl border border-border bg-card p-4 shadow-xs"
               >
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-sky-soft text-accent-foreground">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <div className="min-w-0">
+                <Icon />
+                <div className="min-w-0 pt-0.5">
                   <p className="text-base leading-snug font-extrabold">{title}</p>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
                 </div>
